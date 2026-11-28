@@ -1,0 +1,95 @@
+/* Encabezado */
+.header {
+  background: #243b35;
+  color: white;
+  padding: 18px 20px;
+}
+
+.header-content {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h1, .header p { margin: 0; }
+.header h1 { font-size: 27px; }
+.actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+main {
+  max-width: 1050px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+h2 { margin-bottom: 6px; }
+
+/* Buscador y filtro */
+.filters {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.filters label { display: grid; gap: 5px; flex: 1 1 210px; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #b5c2ba;
+  border-radius: 4px;
+  background: white;
+}
+
+button {
+  background: #356b51;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  padding: 11px 16px;
+}
+button:hover:not(:disabled) { background: #28533e; }
+.notice { padding: 12px; background: #fff1ca; border: 1px solid #e3c477; }
+
+/* Tarjetas de personajes */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  background: white;
+  border: 1px solid #cfd8d2;
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  padding: 12px;
+  object-fit: contain;
+  background: #edf1ee;
+}
+.card-info { padding: 15px; overflow-wrap: anywhere; }
+.card-info h3 { margin: 0 0 12px; color: #28533e; }
+.card-info p { margin: 6px 0; }
+summary { cursor: pointer; color: #28533e; margin-top: 12px; font-weight: bold; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+footer { text-align: center; color: #39463f; padding: 20px; border-top: 1px solid #d5ded7; }
+footer a { text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .cards { grid-template-columns: 1fr; }
+  .filters label, .filters button { flex-basis: 100%; }
+}

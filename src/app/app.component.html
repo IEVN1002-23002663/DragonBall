@@ -1,0 +1,85 @@
+<header class="header">
+  <div class="header-content">
+    <div>
+      <h1>DragonBall</h1>
+      <p>Catálogo de personajes</p>
+    </div>
+    <div class="actions">
+      <span>{{ online() ? 'En línea' : 'Sin Internet' }}</span>
+      @if (installEvent()) {
+        <button (click)="install()">Instalar aplicación</button>
+      } @else if (installed()) {
+        <span>Aplicación instalada</span>
+      }
+    </div>
+  </div>
+</header>
+
+<main id="catalogo">
+  <h2>Personajes</h2>
+  <p>Busca un personaje para conocer su información.</p>
+
+  @if (!online() || saved()) {
+    <p class="notice" role="status">Sin conexión o usando datos guardados. Algunas imágenes pueden no estar disponibles.</p>
+  }
+
+  <div class="filters">
+    <label>
+      Nombre
+      <input type="search" placeholder="Buscar personaje" [value]="query()"
+        (input)="search($any($event.target).value)">
+    </label>
+    <label>
+      Raza
+      <select [value]="race()" (change)="filter($any($event.target).value)">
+        <option value="">Todas</option>
+        @for (item of races(); track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </label>
+    <button (click)="load()" [disabled]="loading()">Actualizar</button>
+  </div>
+
+  @if (loading()) {
+    <p role="status">Cargando personajes...</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button (click)="load()">Volver a intentar</button>
+  } @else {
+    <p aria-live="polite">{{ filtered().length }} personajes encontrados</p>
+    @if (!filtered().length) {
+      <button (click)="search(''); filter('')">Limpiar búsqueda</button>
+    }
+    <div class="cards">
+      @for (character of visible(); track character.id) {
+        <article class="card">
+          <img [src]="character.image" [alt]="character.name" (error)="fallback($event)">
+          <div class="card-info">
+            <h3>{{ character.name }}</h3>
+            <p><strong>Raza:</strong> {{ character.race }}</p>
+            <p><strong>Ki:</strong> {{ character.ki }}</p>
+            <p><strong>Ki máximo:</strong> {{ character.maxKi }}</p>
+            <p><strong>Afiliación:</strong> {{ character.affiliation }}</p>
+            <details>
+              <summary>Ver descripción</summary>
+              <p>{{ character.description }}</p>
+            </details>
+          </div>
+        </article>
+      }
+    </div>
+    @if (filtered().length) {
+      <nav class="pagination" aria-label="Páginas del catálogo">
+        <button (click)="changePage(-1)" [disabled]="page() === 1">Anterior</button>
+        <span>{{ page() }} de {{ totalPages() }}</span>
+        <button (click)="changePage(1)" [disabled]="page() === totalPages()">Siguiente</button>
+      </nav>
+    }
+  }
+</main>
+
+<footer>
+  <a href="https://web.dragonball-api.com/documentation" target="_blank" rel="noopener noreferrer">Dragon Ball API</a>
+  · Proyecto Angular PWA
+</footer>
